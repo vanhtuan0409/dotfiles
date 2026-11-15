@@ -1,5 +1,10 @@
 .vimspector.json
 
+.idea
+.vscode
+.mcp.json
+.ripgreprc
+
 **/.bloop/
 **/.metals/
 **/metals.sbt

@@ -1,8 +1,16 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-settings.json",
   "permissions": {
-    "blockReadsOutsideWorkingDirectories": true,
-    "deny": ["Bash(sudo *)"]
+    "allow": [
+      "Bash(git status *)",
+      "Bash(git diff *)",
+      "Bash(git log *)",
+      "Bash(git show *)",
+      "Bash(git branch *)"
+    ],
+    "deny": ["Bash(sudo *)"],
+    "defaultMode": "auto",
+    "blockReadsOutsideWorkingDirectories": true
   },
   "enabledPlugins": {
     "gopls-lsp@claude-plugins-official": true,
@@ -22,22 +30,83 @@
     "enabled": true,
     "autoAllowBashIfSandboxed": true,
     "allowUnsandboxedCommands": false,
-    "allowUnixSockets": false,
+    "network": {
+      "allowUnixSockets": [],
+      "allowAllUnixSockets": false
+    },
+    "filesystem": {
+      "allowWrite": ["/home/tuan/go/pkg/mod", "/home/tuan/.cache/uv"],
+      "allowRead": [
+        "/home/tuan/.local/share/nvm",
+        "/home/tuan/.local/share/uv",
+        "/home/tuan/.local/bin",
+        "/home/tuan/.cache/uv",
+        "/home/tuan/go/pkg/mod",
+        "/home/tuan/.gitconfig",
+        "/home/tuan/dotfiles/.gitconfig"
+      ]
+    },
     "credentials": {
       "envVars": [
-        { "name": "HF_TOKEN", "mode": "deny" },
-        { "name": "K3S_DB_PASS", "mode": "deny" },
-        { "name": "GH_NPM_READ_TOKEN", "mode": "deny" },
-        { "name": "GEMINI_API_KEY", "mode": "deny" },
-        { "name": "OPENAI_API_KEY", "mode": "deny" },
-        { "name": "LITELLM_API_KEY", "mode": "deny" },
-        { "name": "LLAMA_CPP_TOKEN", "mode": "deny" },
-        { "name": "LLAMA_CPP_TOKEN", "mode": "deny" },
-        { "name": "ANDUIN_INFISICAL_CLIENT_SECRET", "mode": "deny" },
-        { "name": "AWS_ACCESS_KEY_ID", "mode": "deny" },
-        { "name": "AWS_SECRET_ACCESS_KEY", "mode": "deny" }
+        {
+          "name": "HF_TOKEN",
+          "mode": "deny"
+        },
+        {
+          "name": "K3S_DB_PASS",
+          "mode": "deny"
+        },
+        {
+          "name": "GH_NPM_READ_TOKEN",
+          "mode": "deny"
+        },
+        {
+          "name": "GEMINI_API_KEY",
+          "mode": "deny"
+        },
+        {
+          "name": "OPENAI_API_KEY",
+          "mode": "deny"
+        },
+        {
+          "name": "LITELLM_API_KEY",
+          "mode": "deny"
+        },
+        {
+          "name": "LLAMA_CPP_TOKEN",
+          "mode": "deny"
+        },
+        {
+          "name": "ANDUIN_INFISICAL_CLIENT_SECRET",
+          "mode": "deny"
+        },
+        {
+          "name": "AWS_ACCESS_KEY_ID",
+          "mode": "deny"
+        },
+        {
+          "name": "AWS_SECRET_ACCESS_KEY",
+          "mode": "deny"
+        }
       ]
-    }
+    },
+    "excludedCommands": [
+      "git status *",
+      "git diff *",
+      "git log *",
+      "git show *",
+      "git branch *",
+      "git add *",
+      "git commit *",
+      "git restore *",
+      "git stash *",
+      "git fetch *",
+      "git pull *"
+    ]
   },
-  "effortLevel": "high"
+  "effortLevel": "high",
+  "useAutoModeDuringPlan": true,
+  "switchModelsOnFlag": false,
+  "agentPushNotifEnabled": true,
+  "skipWorkflowUsageWarning": true
 }

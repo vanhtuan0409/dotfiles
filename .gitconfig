@@ -1,7 +1,10 @@
 [user]
 	email = vanhtuan0409@gmail.com
 	name = Tuan Vuong
-	signingKey = FDF33E48B48D445B99219326A620465DCBA3D0E3
+  signingKey = 558D0C87CAD3F9EC9B1AB4A5B35E0B56FCD44285
+
+[commit]
+	gpgSign = true
 
 [gpg]
   program = gpg
@@ -48,15 +51,8 @@
 	clean = git-lfs clean -- %f
 	smudge = git-lfs smudge -- %f
 
-[commit]
-	gpgSign = true
-
 [tag]
 	forceSignAnnotated = true
-
-[hook "auto-msg"]
-  command = ~/dotfiles/scripts/claude-commit-msg.sh
-  event = prepare-commit-msg
 
 ; [url "git@github.com:"]
 ;     insteadOf = https://github.com/
@@ -64,6 +60,7 @@
 [credential "https://github.com"]
 	helper = 
 	helper = !/usr/bin/gh auth git-credential
+
 [credential "https://gist.github.com"]
 	helper = 
 	helper = !/usr/bin/gh auth git-credential

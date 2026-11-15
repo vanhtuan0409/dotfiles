@@ -11,13 +11,13 @@ return {
 			vim.list_extend(opts.ensure_installed, { "sqlfmt" })
 		end,
 	},
-	{
-		"stevearc/conform.nvim",
-		optional = true,
-		opts = {
-			formatters_by_ft = {
-				sql = { "sqlfmt" },
-			},
-		},
-	},
+	-- {
+	-- 	"stevearc/conform.nvim",
+	-- 	optional = true,
+	-- 	opts = {
+	-- 		formatters_by_ft = {
+	-- 			sql = { "sqlfmt" },
+	-- 		},
+	-- 	},
+	-- },
 }
